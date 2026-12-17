@@ -1,25 +1,40 @@
 name: Build ZAX iOS (unsigned)
-on:
+
+'on':
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   ios:
-        runs-on: macos-15-intel
-    timeout-minutes: 25
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: Check iOS source files
+        run: |
+          test -f ios/project.yml
+          test -f ios/prepare-web.mjs
+          test -f ios/ZaxOffice/App.swift
+          test -f ios/ZaxOffice/Assets.xcassets/AppIcon.appiconset/icon.png
+
       - name: Build web interface
         run: npm ci && npm run typecheck && npm run test:backend && npm run build -- --base ./
+
       - name: Prepare iOS project
         run: |
           node ios/prepare-web.mjs
           brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
           cd ios
           xcodegen generate
+
       - name: Build unsigned iPhone app
         run: |
           xcodebuild -project ios/ZaxOffice.xcodeproj -scheme ZaxOffice -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/zax-build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
@@ -27,13 +42,16 @@ jobs:
           cp -R "$RUNNER_TEMP/zax-build/Build/Products/Release-iphoneos/ZaxOffice.app" "$RUNNER_TEMP/zax-ipa/Payload/"
           cd "$RUNNER_TEMP/zax-ipa"
           zip -qry "$GITHUB_WORKSPACE/ZAX_AI_OFFICE_unsigned.ipa" Payload
+
       - uses: actions/upload-artifact@v4
         with:
           name: ZAX_AI_OFFICE_iOS_unsigned
           path: ZAX_AI_OFFICE_unsigned.ipa
           if-no-files-found: error
-      - name: Package Xcode project for personal signing
+
+      - name: Package Xcode project
         run: ditto -c -k --keepParent ios ZAX_AI_OFFICE_Xcode.zip
+
       - uses: actions/upload-artifact@v4
         with:
           name: ZAX_AI_OFFICE_Xcode_Project
