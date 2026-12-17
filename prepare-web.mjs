@@ -1,0 +1,10 @@
+import { cpSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
+const root = new URL('../', import.meta.url);
+const web = new URL('./Web/', import.meta.url);
+rmSync(web, {recursive:true,force:true});
+cpSync(new URL('dist/',root),web,{recursive:true});
+const html = new URL('index.html',web);
+const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'">`;
+const source = readFileSync(html,'utf8');
+if (!source.includes('<head>')) throw Error('Missing head');
+writeFileSync(html,source.replace('<head>',`<head>\n    ${csp}`));
