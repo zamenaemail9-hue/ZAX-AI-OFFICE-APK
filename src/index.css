@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-night-950 text-slate-200 font-body antialiased;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0512;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a1f4a;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7e22ce;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-night-850/80 border border-neon/15 rounded-2xl backdrop-blur;
+  }
+  .panel-hover {
+    @apply hover:border-neon/40 hover:shadow-neon-sm transition-all duration-300;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-neon text-white font-semibold text-sm hover:bg-neon-bright transition-colors disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-night-700/60 border border-neon/20 text-slate-200 font-medium text-sm hover:border-neon/50 hover:text-white transition-colors disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-xs font-medium hover:bg-red-500/20 transition-colors;
+  }
+  .input {
+    @apply w-full bg-night-900/80 border border-neon/15 rounded-xl px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-neon/60 focus:ring-1 focus:ring-neon/40 transition-colors;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold border;
+  }
+}
+
+.glass-strong {
+  background: rgba(10, 5, 18, 0.92);
+  backdrop-filter: blur(16px);
+}

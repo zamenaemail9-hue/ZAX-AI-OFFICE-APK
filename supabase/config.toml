@@ -1,0 +1,4 @@
+project_id = "zax-ai-office"
+
+[functions.ai-chat]
+verify_jwt = true
